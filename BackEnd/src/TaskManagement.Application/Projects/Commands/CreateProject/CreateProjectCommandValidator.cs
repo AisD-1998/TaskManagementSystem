@@ -7,8 +7,16 @@ public class CreateProjectCommandValidator : AbstractValidator<CreateProjectComm
     public CreateProjectCommandValidator()
     {
         RuleFor(x => x.Name).NotEmpty().MaximumLength(100);
-        RuleFor(x => x.Status).Must(s => new[] { "Active", "Completed" }.Contains(s))
+        RuleFor(x => x.Status)
+            .Must(s => new[] { "Active", "Archived" }.Contains(s))
             .WithMessage("Invalid status");
+
+        When(x => x.StartDate.HasValue && x.EndDate.HasValue, () =>
+        {
+            RuleFor(x => x.EndDate)!
+                .GreaterThanOrEqualTo(x => x.StartDate)
+                .WithMessage("End date must be on or after start date");
+        });
     }
 }
 

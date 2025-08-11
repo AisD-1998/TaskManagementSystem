@@ -23,6 +23,7 @@ import type { Project } from '../api/projects';
 import { isManager } from '../api/auth';
 
 // Zod schema: dates are optional strings; payload conversion will map empty string -> null
+
 const projectSchema = z
   .object({
     name: z
@@ -35,14 +36,14 @@ const projectSchema = z
       .optional(),
     startDate: z.string().optional(),
     endDate: z.string().optional(),
-    status: z.enum(['Active','Completed'])
+    status: z.enum(['Active','Archived'])
   })
   .refine(
     (data) => {
       if (!data.startDate || !data.endDate) return true;
-      return new Date(data.endDate) > new Date(data.startDate);
+      return new Date(data.endDate) >= new Date(data.startDate);
     },
-    { message: 'End date must be after start date', path: ['endDate'] }
+    { message: 'End date must be on or after start date', path: ['endDate'] }
   );
 
 type ProjectFormData = z.infer<typeof projectSchema>;
@@ -55,6 +56,7 @@ interface ProjectFormProps {
 }
 
 export default function ProjectForm({ open, onClose, project, onSuccess }: ProjectFormProps) {
+
   if (!isManager()) return null;
   const [errorMessages, setErrorMessages] = useState<string[]>([]);
 
@@ -93,6 +95,7 @@ export default function ProjectForm({ open, onClose, project, onSuccess }: Proje
 
   const toFriendlyMessages = (err: unknown): string[] => {
     const axiosError = err as { response?: { data?: { errors?: Record<string, string[] | string>; detail?: string } } };
+
     if (axiosError?.response?.data?.errors) {
       const dict = axiosError.response.data.errors;
       const mapLabel = (k: string) => ({
@@ -109,6 +112,7 @@ export default function ProjectForm({ open, onClose, project, onSuccess }: Proje
     }
 
     const detail: string | undefined = axiosError?.response?.data?.detail || (err as Error)?.message;
+
     if (detail) {
       const friendly: string[] = [];
       if (/startdate/i.test(detail) && /could not be converted/i.test(detail)) {
@@ -139,7 +143,6 @@ export default function ProjectForm({ open, onClose, project, onSuccess }: Proje
 
       if (project) {
         await updateProject(project.id, payload);
-        
       } else {
         await createProject(payload);
       }
@@ -246,7 +249,7 @@ export default function ProjectForm({ open, onClose, project, onSuccess }: Proje
                   <InputLabel>Status</InputLabel>
                   <Select label="Status" value={field.value} onChange={field.onChange}>
                     <MenuItem value="Active">Active</MenuItem>
-                    <MenuItem value="Completed">Completed</MenuItem>
+                    <MenuItem value="Archived">Archived</MenuItem>
                   </Select>
                 </FormControl>
               )}

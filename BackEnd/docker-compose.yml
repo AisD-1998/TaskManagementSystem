@@ -5,7 +5,7 @@ services:
     ports:
       - "1433:1433"
     environment:
-      SA_PASSWORD: "pa$$word123pa$$word123"
+      SA_PASSWORD: "YourStrong@Passw0rd"
       ACCEPT_EULA: "Y"
     networks:
       - task-net
@@ -21,7 +21,7 @@ services:
       - "5000:8080"
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
-      - ConnectionStrings__DefaultConnection=Server=db;Database=TaskManagementDb;User ID=sa;Password=pa$$word123pa$$word123;TrustServerCertificate=true
+      - ConnectionStrings__DefaultConnection=Server=db;Database=TaskManagementDb;User ID=sa;Password=YourStrong@Passw0rd;TrustServerCertificate=true
     networks:
       - task-net
 

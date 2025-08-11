@@ -19,11 +19,21 @@ public class ApplicationDbContextFactory : IDesignTimeDbContextFactory<Applicati
             .Build();
 
         var connectionString = configuration.GetConnectionString("DefaultConnection")
-            ?? "Server=localhost,1433;Database=TaskManagementDb;User ID=sa;Password=pa$$word123pa$$word123;TrustServerCertificate=true";
+            ?? "Server=db,1433;Database=TaskManagementDb;User ID=sa;Password=YourStrong@Passw0rd;TrustServerCertificate=true";
 
+        // If running the EF CLI on the host (not in container), 'db' won't resolve. Rewrite to localhost.
+        var runningInContainer = Environment.GetEnvironmentVariable("DOTNET_RUNNING_IN_CONTAINER");
+        if (!string.Equals(runningInContainer, "true", StringComparison.OrdinalIgnoreCase))
+        {
+            if (connectionString.Contains("Server=db"))
+            {
+                connectionString = connectionString.Replace("Server=db,1433", "Server=localhost,1433");
+                connectionString = connectionString.Replace("Server=db;", "Server=localhost,1433;");
+            }
+        }
 
         var optionsBuilder = new DbContextOptionsBuilder<ApplicationDbContext>();
-        optionsBuilder.UseSqlServer(connectionString);
+        optionsBuilder.UseSqlServer(connectionString, o => o.EnableRetryOnFailure());
 
         return new ApplicationDbContext(optionsBuilder.Options);
     }

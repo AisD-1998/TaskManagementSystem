@@ -23,7 +23,7 @@ import ProjectForm from '../ProjectForm';
 import ProjectCards from './ProjectCards';
 import ProjectTable from './ProjectTable';
 
-type StatusFilter = '' | 'Active' | 'Completed';
+type StatusFilter = '' | 'Active' | 'Archived';
 
 export default function ProjectsPage() {
   const theme = useTheme();
@@ -86,6 +86,7 @@ export default function ProjectsPage() {
             </Box>
 
             <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} alignItems={{ xs: 'stretch', sm: 'center' }} sx={{ flexWrap: 'wrap' }}>
+
             <TextField
               size="small"
               label="Search projects"
@@ -99,7 +100,7 @@ export default function ProjectsPage() {
               <Select label="Status" value={status} onChange={(e) => setStatus(e.target.value as StatusFilter)} sx={{ borderRadius: 1 }}>
                 <MenuItem value=""><em>Any</em></MenuItem>
                 <MenuItem value="Active">Active</MenuItem>
-                <MenuItem value="Completed">Completed</MenuItem>
+                <MenuItem value="Archived">Archived</MenuItem>
               </Select>
             </FormControl>
 
@@ -127,6 +128,7 @@ export default function ProjectsPage() {
       </Box>
 
       <ProjectForm open={formOpen} onClose={() => setFormOpen(false)} project={editing ?? undefined} onSuccess={load} />
+
     </Box>
   );
 }

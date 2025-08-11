@@ -16,6 +16,8 @@ public class CreateProjectCommandHandler : IRequestHandler<CreateProjectCommand,
         {
             Name = request.Name,
             Description = request.Description,
+            StartDate = request.StartDate,
+            EndDate = request.EndDate,
             Status = Enum.TryParse<ProjectStatus>(request.Status, true, out var st) ? st : ProjectStatus.Active
         };
         _context.Projects.Add(entity);

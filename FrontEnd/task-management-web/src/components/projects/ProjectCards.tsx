@@ -37,7 +37,7 @@ export default function ProjectCards({ projects, onEdit, onDelete }: { projects:
               <Chip size="small" variant="filled" icon={<TaskIcon/>} label={`${p.taskCount} ${p.taskCount===1?'Task':'Tasks'}`}/>
               {p.startDate && <Chip size="small" variant="outlined" icon={<CalendarIcon/>} label={new Date(p.startDate).toLocaleDateString()}/>} 
               {p.endDate && <Chip size="small" variant="outlined" icon={<CalendarIcon/>} label={new Date(p.endDate).toLocaleDateString()}/>} 
-              <Chip size="small" color={statusFor(p)==='Completed'?'default':'success'} label={statusFor(p)} />
+              <Chip size="small" color={statusFor(p)==='Archived'?'default':'success'} label={statusFor(p)} />
             </Box>
           </CardContent>
         </Card>

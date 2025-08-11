@@ -18,6 +18,8 @@ public class GetProjectsQueryHandler : IRequestHandler<GetProjectsQuery, List<Pr
                 Id = p.Id,
                 Name = p.Name,
                 Description = p.Description,
+                StartDate = p.StartDate,
+                EndDate = p.EndDate,
                 Status = p.Status.ToString(),
                 TaskCount = _context.Tasks.Count(t => t.ProjectId == p.Id)
             })

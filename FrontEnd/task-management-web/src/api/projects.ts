@@ -6,7 +6,7 @@ export type Project = {
   description?: string;
   startDate?: string;
   endDate?: string;
-  status: 'Active' | 'Completed';
+  status: 'Active' | 'Archived';
   taskCount: number;
 };
 

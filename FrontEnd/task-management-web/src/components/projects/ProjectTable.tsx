@@ -55,7 +55,7 @@ export default function ProjectTable({ projects, onEdit, onDelete }: {
                   <Chip size="small" icon={<AssignmentIcon />} label={p.taskCount} />
                 </TableCell>
                 <TableCell>
-                  <Chip size="small" color={p.status === 'Completed' ? 'default' : 'success'} label={p.status} />
+                  <Chip size="small" color={p.status === 'Archived' ? 'default' : 'success'} label={p.status} />
                 </TableCell>
                 <TableCell align="right">
                   {isManager() && (

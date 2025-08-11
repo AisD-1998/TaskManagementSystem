@@ -14,8 +14,11 @@ public class UpdateProjectCommandHandler : IRequestHandler<UpdateProjectCommand,
     {
         var entity = await _context.Projects.FirstOrDefaultAsync(p => p.Id == request.Id, cancellationToken);
         if (entity is null) return false;
+
         entity.Name = request.Name;
         entity.Description = request.Description;
+        entity.StartDate = request.StartDate;
+        entity.EndDate = request.EndDate;
         if (Enum.TryParse<ProjectStatus>(request.Status, true, out var st)) entity.Status = st;
         await _context.SaveChangesAsync(cancellationToken);
         return true;

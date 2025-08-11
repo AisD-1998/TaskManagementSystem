@@ -100,10 +100,10 @@ export default function TaskForm({ open, onClose, task, onSaved }: { open: boole
     setSubmittedOnce(false);
     // load options
     getProjects().then(ps => {
-      const active = ps.filter(p => p.status !== 'Completed');
+      const active = ps.filter(p => p.status !== 'Archived');
       // When editing, if the task belongs to a completed project, keep it in the list
       const selected = task ? ps.find(p => p.id === task.projectId) : undefined;
-      const list = selected && selected.status === 'Completed' ? [...active, selected] : active;
+      const list = selected && selected.status === 'Archived' ? [...active, selected] : active;
       setProjects(list.map(p=>({ id: p.id, name: p.name })));
     });
     getUsers().then(us => {
