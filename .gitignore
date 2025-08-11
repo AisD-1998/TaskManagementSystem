@@ -1,0 +1,45 @@
+# General
+*.log
+*.tmp
+*.swp
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# .NET build artifacts
+[Bb]in/
+[Oo]bj/
+[Tt]est[Rr]esult*/
+*.cache/
+*.ide/
+artifacts/
+*.nupkg
+*.snupkg
+project.lock.json
+
+# ASP.NET Core configs (avoid committing secrets)
+BackEnd/TaskManagement.API/appsettings.json
+BackEnd/TaskManagement.API/appsettings.*.json
+
+# Docker
+**/.docker/
+**/docker-compose.override.yml
+
+# Frontend (Vite/Node)
+FrontEnd/task-management-web/node_modules/
+FrontEnd/task-management-web/dist/
+FrontEnd/task-management-web/.vite/
+FrontEnd/task-management-web/.eslintcache
+FrontEnd/task-management-web/.env
+FrontEnd/task-management-web/.env.*.local
+
+# Coverage / reports
+coverage/
+coverage-*
